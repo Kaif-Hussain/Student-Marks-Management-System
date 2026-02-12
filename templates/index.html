@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            margin: 0;
+            padding: 0;
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .container {
+            width: 90%;
+            margin: 25px auto;
+            background: white;
+            color: #333;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .form-box {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .form-box input {
+            padding: 10px;
+            width: 180px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .form-box button {
+            padding: 10px 25px;
+            background: #1d2671;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .form-box button:hover {
+            background: #c33764;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 30px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #1d2671;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        tr:hover {
+            background: #dbeafe;
+        }
+
+        .graph {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .graph img {
+            width: 70%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>📊 Student Performance Dashboard</h1>
+
+<div class="container">
+
+    <!-- 🔹 INPUT FORM -->
+    <form method="POST">
+        <div class="form-box
+        ">
+            <input type="text" name="name" placeholder="Student Name" required>
+            <input type="number" name="maths" placeholder="Maths" required>
+            <input type="number" name="physics" placeholder="Physics" required>
+            <input type="number" name="cs" placeholder="Computer Science" required>
+            <button type="submit">Add Student</button>
+        </div>
+    </form>
+
+    <!-- 🔹 DASHBOARD TABLE -->
+    {% if students %}
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Maths</th>
+            <th>Physics</th>
+            <th>CS</th>
+            <th>Total</th>
+            <th>Average</th>
+            <th>Rank</th>
+        </tr>
+
+        {% for s in students %}
+        <tr>
+            <td>{{ s.name }}</td>
+            <td>{{ s.maths }}</td>
+            <td>{{ s.physics }}</td>
+            <td>{{ s.cs }}</td>
+            <td>{{ s.total }}</td>
+            <td>{{ s.average }}</td>
+            <td>{{ s.rank }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+
+    <!-- 🔹 GRAPH -->
+    {% if students %}
+    <div class="graph">
+        <h2>📈 Performance Graph</h2>
+        <img src="{{ url_for('static', filename='graph.png') }}">
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+
